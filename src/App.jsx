@@ -1,20 +1,20 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Check, Heart, LogOut, Menu, Star,
+  ArrowDownRight, ArrowRight, ArrowUpRight, Check, Clock3, Heart, LogOut, MapPin, Menu, Star,
   Minus, Moon, Plus, Search, ShoppingBag, Sun, UserRound, X, Zap
 } from 'lucide-react';
 import { AdminPage, AuthModal, CheckoutModal, CustomerPage, ProductPage } from './DemoScreens.jsx';
 
 const products = [
-  { id: 1, name: 'REMERA ESSENTIALS NEGRA c/ NEGRO', category: 'Remeras', price: 82000, old: 100000, tag: 'BEST SELLER', color: 'Negro', image: 'images/remera-essentials.webp' },
-  { id: 2, name: 'PANTALON BAGGY CORTEIZ', category: 'Pantalones', price: 100000, tag: 'NUEVO', color: 'Negro', image: 'images/lompa-corteiz.webp' },
-  { id: 3, name: 'HOODIE ESSENTIALS FEAR OF GOD | JET BLACK', category: 'Buzos', price: 100000, tag: '', color: 'Negro', image: 'images/buzo-essentials.webp' },
-  { id: 4, name: 'REMERA CORTEIZ | PROPERTY - REGULAR FIT', category: 'Remeras', price: 82000, tag: '', color: 'Negro', image: 'images/reme-corteiz.webp' },
-  { id: 5, name: 'SWEATPANT ESSENTIALS FEAR OF GOD | DARK OATMEAL', category: 'Pantalones', price: 69900, tag: 'LIMITED', color: 'Gris', image: 'images/lompa-eseentials.webp' },
-  { id: 6, name: 'HOODIE HELLSTAR | UNIFORM GLITTER BLACK', category: 'Buzos', price: 100000, tag: '', color: 'Negro', image: 'images/hellstar-buzo.webp' },
-  { id: 7, name: 'ZIP MIXED EMOTION STRASS | NEVER DIE BLACK', category: 'Camperas', price: 82000, tag: 'NUEVO', color: 'Negro', image: 'images/emotion-campera.webp' },
-  { id: 8, name: 'CAMPERA NOCTA NIKE | Tech Fleece Negro', category: 'Camperas', price: 82000, tag: '', color: 'Negro', image: 'images/nocta-campera.webp' },
-  { id: 9, name: 'REMERA MIXED EMOTION', category: 'Remeras', price: 82000, tag: '', color: 'Negro', image: 'images/emotion-remera.jpg' },
+  { id: 1, name: 'REMERA ESSENTIALS NEGRA c/ NEGRO', category: 'Remeras', price: 82000, old: 100000, tag: 'BEST SELLER', color: 'Negro', image: '/images/remera-essentials.webp' },
+  { id: 2, name: 'PANTALON BAGGY CORTEIZ', category: 'Pantalones', price: 82000, tag: 'NUEVO', color: 'Negro', image: '/images/lompa-corteiz.webp' },
+  { id: 3, name: 'HOODIE ESSENTIALS FEAR OF GOD | JET BLACK', category: 'Buzos', price: 82000, old: 100000, tag: '', color: 'Negro', image: '/images/buzo-essentials.webp' },
+  { id: 4, name: 'REMERA CORTEIZ | PROPERTY - REGULAR FIT', category: 'Remeras', price: 82000, tag: '', color: 'Negro', image: '/images/reme-corteiz.webp' },
+  { id: 5, name: 'SWEATPANT ESSENTIALS FEAR OF GOD | DARK OATMEAL', category: 'Pantalones', price: 82000, old: 100000, tag: 'LIMITED', color: 'Gris', image: '/images/lompa-eseentials.webp' },
+  { id: 6, name: 'HOODIE HELLSTAR | UNIFORM GLITTER BLACK', category: 'Buzos', price: 82000, tag: '', color: 'Negro', image: '/images/hellstar-buzo.webp' },
+  { id: 7, name: 'ZIP MIXED EMOTION STRASS | NEVER DIE BLACK', category: 'Camperas', price: 82000, tag: 'NUEVO', color: 'Negro', image: '/images/emotion-campera.webp' },
+  { id: 8, name: 'CAMPERA NOCTA NIKE | Tech Fleece Negro', category: 'Camperas', price: 82000, tag: '', color: 'Negro', image: '/images/nocta-campera.webp' },
+  { id: 9, name: 'REMERA MIXED EMOTION', category: 'Remeras', price: 82000, tag: '', color: 'Negro', image: '/images/emotion-remera.jpg' },
 ];
 
 const tickerMessages = [
@@ -68,6 +68,7 @@ function App() {
   const [catalog, setCatalog] = useState(() => {
     const storedCatalog = readDemo('kaex-catalog-demo', null);
     if (!Array.isArray(storedCatalog)) return defaultCatalog;
+    const refreshBasePrices = window.localStorage.getItem('kaex-catalog-price-version') !== '2';
     const refreshedCatalog = storedCatalog.map(product => {
       const currentProduct = defaultCatalog.find(defaultProduct => defaultProduct.id === product.id);
       return currentProduct
@@ -78,9 +79,12 @@ function App() {
           images: currentProduct.images,
           color: currentProduct.color,
           colors: currentProduct.colors,
+              price: refreshBasePrices ? currentProduct.price : product.price,
+              old: refreshBasePrices ? currentProduct.old : product.old,
         }
         : product;
     });
+            if (refreshBasePrices) window.localStorage.setItem('kaex-catalog-price-version', '2');
     const storedIds = new Set(refreshedCatalog.map(product => product.id));
     return [...refreshedCatalog, ...defaultCatalog.filter(product => !storedIds.has(product.id))];
   });
@@ -88,8 +92,8 @@ function App() {
     const storedCart = readDemo('kaex-cart-demo', []);
     if (!Array.isArray(storedCart)) return [];
     return storedCart.map(item => {
-      const currentProduct = defaultCatalog.find(product => product.id === item.id);
-      return currentProduct ? { ...item, image: currentProduct.image } : item;
+      const currentProduct = catalog.find(product => product.id === item.id);
+      return currentProduct ? { ...item, image: currentProduct.image, price: currentProduct.price } : item;
     });
   });
   const [orders, setOrders] = useState(() => readDemo('kaex-orders-demo', []));
@@ -111,6 +115,7 @@ function App() {
   const [activeProduct, setActiveProduct] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const cartCloseTimer = useRef(null);
+  const homeAnchorRef = useRef('');
 
   useEffect(() => {
     const timer = window.setTimeout(() => setLoaderLeaving(true), 4250);
@@ -147,6 +152,13 @@ function App() {
   }, [page, catalog, category, search, maxPrice, inStockOnly, sortBy]);
 
   useEffect(() => {
+    if (page === 'home' && homeAnchorRef.current) {
+      const anchor = homeAnchorRef.current;
+      homeAnchorRef.current = '';
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById(anchor)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      return;
+    }
     scrollToPageTop();
   }, [page]);
 
@@ -366,6 +378,17 @@ function App() {
           <a href="#productos" onClick={event => {event.preventDefault();goToProducts()}}>Tienda</a>
           <a href="#coleccion" onClick={() => {navigatePage('home');setMobileMenu(false)}}>Colección</a>
           <a href="#nosotros" onClick={() => {navigatePage('home');setMobileMenu(false)}}>Nosotros</a>
+          <a href="#local" onClick={event => {
+            event.preventDefault();
+            setMobileMenu(false);
+            if (page === 'home') {
+              const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              document.getElementById('local')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+            } else {
+              homeAnchorRef.current = 'local';
+              navigatePage('home');
+            }
+          }}>Encontranos</a>
           <button className="nav-account" onClick={() => {setPage(customer ? (customer.email === demoAdminEmail ? 'admin' : 'profile') : 'home');setMobileMenu(false);if(!customer)setAuthOpen(true)}}>{customer ? 'Mi cuenta' : 'Ingresar'}</button>
           {customer && <button className="nav-account" onClick={() => {logout();setMobileMenu(false)}}>Cerrar sesión</button>}
         </nav>
@@ -440,7 +463,7 @@ function App() {
             <div className="hero-foot"><div className="avatars"><span>K</span><span>X</span><span>+</span></div><p>Diseñado para moverte<br/><b>a tu manera.</b></p></div>
           </div>
           <div className="hero-visual">
-            <div className="hero-image"><img src="images/inicio.webp" alt="Look urbano kaeX"/></div>
+            <div className="hero-image"><img src="/images/inicio.webp" alt="Look urbano kaeX"/></div>
             <div className="hero-stamp"><span>kaeX</span><small>NEW<br/>SEASON<br/>2026</small></div>
             <div className="vertical-note">NO RULES. JUST YOUR STYLE.</div>
             <div className="hero-index">01 <span>/</span> 03</div>
@@ -470,11 +493,10 @@ function App() {
           <div className="home-review-grid">
             {demoReviews.map((review, index) => (
               <article className="home-review-card" key={review.product}>
-                <span className="home-review-demo-label">EJEMPLO</span>
                 <div className="home-review-stars" aria-label="5 de 5 estrellas">{Array.from({ length: 5 }, (_, starIndex) => <Star key={starIndex} size={14} fill="currentColor"/>)}</div>
                 <blockquote>“{review.quote}”</blockquote>
                 <div className="home-review-author">
-                  <img src="images/avatar-anonimo.svg" alt={`Avatar ilustrado anónimo ${index + 1}`}/>
+                  <img src="/images/avatar-anonimo.svg" alt={`Avatar ilustrado anónimo ${index + 1}`}/>
                   <div><b>{review.name}</b><span>{review.product}</span></div>
                 </div>
               </article>
@@ -485,6 +507,21 @@ function App() {
         <section className="statement reveal" id="nosotros">
           <div className="statement-image"><img src="images/Luchito.jpg" alt="Moda urbana"/></div>
           <div className="statement-content"><div className="eyebrow"><span className="eyebrow-line"/> NUESTRA FILOSOFÍA</div><h2>No se trata<br/>de encajar.<br/><span>Se trata de ser.</span></h2><p>kaeX nace de la calle, de la música y de las personas que hacen las cosas a su manera. Creamos ropa para acompañar tu identidad, no para definirla.</p><a href="#productos" className="text-link">Encontrá tu estilo <ArrowUpRight size={16}/></a><div className="statement-number">KX — 001</div></div>
+        </section>
+
+        <section className="location-section section-wrap reveal" id="local" aria-labelledby="location-title">
+          <div className="location-copy">
+            <div className="eyebrow"><span className="eyebrow-line"/> LOCAL kaeX</div>
+            <h2 id="location-title">Encontranos<span className="blue-dot">.</span></h2>
+            <div className="location-details">
+              <p><MapPin size={18}/><span><b>Dirección</b>Av. Siempre Viva 1234, CABA</span></p>
+              <p><Clock3 size={18}/><span><b>Horarios</b>Lunes a viernes: 10:00 a 19:00<br/>Sábados: 10:00 a 14:00<br/>Domingos: cerrado</span></p>
+            </div>
+            <a className="primary-btn" href="https://www.google.com/maps/search/?api=1&query=Av.+Siempre+Viva+1234%2C+CABA" target="_blank" rel="noreferrer">Cómo llegar <ArrowUpRight size={17}/></a>
+          </div>
+          <div className="location-map">
+            <iframe title="Mapa del local kaeX en Av. Siempre Viva 1234, CABA" src="https://maps.google.com/maps?q=Av.%20Siempre%20Viva%201234%2C%20CABA&z=16&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          </div>
         </section>
 
         </>}
