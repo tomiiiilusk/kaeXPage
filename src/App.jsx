@@ -6,15 +6,15 @@ import {
 import { AdminPage, AuthModal, CheckoutModal, CustomerPage, ProductPage } from './DemoScreens.jsx';
 
 const products = [
-  { id: 1, name: 'REMERA ESSENTIALS NEGRA c/ NEGRO', category: 'Remeras', price: 82000, old: 100000, tag: 'BEST SELLER', color: 'Negro', image: 'images/remera-essentials.webp' },
-  { id: 2, name: 'PANTALON BAGGY CORTEIZ', category: 'Pantalones', price: 82000, tag: 'NUEVO', color: 'Negro', image: 'images/lompa-corteiz.webp' },
-  { id: 3, name: 'HOODIE ESSENTIALS FEAR OF GOD | JET BLACK', category: 'Buzos', price: 82000, old: 100000, tag: '', color: 'Negro', image: 'images/buzo-essentials.webp' },
-  { id: 4, name: 'REMERA CORTEIZ | PROPERTY - REGULAR FIT', category: 'Remeras', price: 82000, tag: '', color: 'Negro', image: 'images/reme-corteiz.webp' },
-  { id: 5, name: 'SWEATPANT ESSENTIALS FEAR OF GOD | DARK OATMEAL', category: 'Pantalones', price: 82000, old: 100000, tag: 'LIMITED', color: 'Gris', image: 'images/lompa-eseentials.webp' },
-  { id: 6, name: 'HOODIE HELLSTAR | UNIFORM GLITTER BLACK', category: 'Buzos', price: 82000, tag: '', color: 'Negro', image: 'images/hellstar-buzo.webp' },
-  { id: 7, name: 'ZIP MIXED EMOTION STRASS | NEVER DIE BLACK', category: 'Camperas', price: 82000, tag: 'NUEVO', color: 'Negro', image: 'images/emotion-campera.webp' },
-  { id: 8, name: 'CAMPERA NOCTA NIKE | Tech Fleece Negro', category: 'Camperas', price: 82000, tag: '', color: 'Negro', image: 'images/nocta-campera.webp' },
-  { id: 9, name: 'REMERA MIXED EMOTION', category: 'Remeras', price: 82000, tag: '', color: 'Negro', image: 'images/emotion-remera.jpg' },
+  { id: 1, name: 'REMERA ESSENTIALS NEGRA c/ NEGRO', category: 'Remeras', price: 45000, tag: 'BEST SELLER', color: 'Negro', image: 'images/remera-essentials.webp' },
+  { id: 2, name: 'PANTALON BAGGY CORTEIZ', category: 'Pantalones', price: 48000, tag: 'NUEVO', color: 'Negro', image: 'images/lompa-corteiz.webp' },
+  { id: 3, name: 'HOODIE ESSENTIALS FEAR OF GOD | JET BLACK', category: 'Buzos', price: 48000, tag: '', color: 'Negro', image: 'images/buzo-essentials.webp' },
+  { id: 4, name: 'REMERA CORTEIZ | PROPERTY - REGULAR FIT', category: 'Remeras', price: 44000, tag: '', color: 'Negro', image: 'images/reme-corteiz.webp' },
+  { id: 5, name: 'SWEATPANT ESSENTIALS FEAR OF GOD | DARK OATMEAL', category: 'Pantalones', price: 46000, tag: 'LIMITED', color: 'Gris', image: 'images/lompa-eseentials.webp' },
+  { id: 6, name: 'HOODIE HELLSTAR | UNIFORM GLITTER BLACK', category: 'Buzos', price: 47000, tag: '', color: 'Negro', image: 'images/hellstar-buzo.webp' },
+  { id: 7, name: 'ZIP MIXED EMOTION STRASS | NEVER DIE BLACK', category: 'Camperas', price: 46000, tag: 'NUEVO', color: 'Negro', image: 'images/emotion-campera.webp' },
+  { id: 8, name: 'CAMPERA NOCTA NIKE | Tech Fleece Negro', category: 'Camperas', price: 82000, old: 100000, tag: '', color: 'Negro', image: 'images/nocta-campera.webp' },
+  { id: 9, name: 'REMERA MIXED EMOTION', category: 'Remeras', price: 42000, tag: '', color: 'Negro', image: 'images/emotion-remera.jpg' },
 ];
 
 const tickerMessages = [
@@ -68,7 +68,7 @@ function App() {
   const [catalog, setCatalog] = useState(() => {
     const storedCatalog = readDemo('kaex-catalog-demo', null);
     if (!Array.isArray(storedCatalog)) return defaultCatalog;
-    const refreshBasePrices = window.localStorage.getItem('kaex-catalog-price-version') !== '2';
+    const refreshBasePrices = window.localStorage.getItem('kaex-catalog-price-version') !== '3';
     const refreshedCatalog = storedCatalog.map(product => {
       const currentProduct = defaultCatalog.find(defaultProduct => defaultProduct.id === product.id);
       return currentProduct
@@ -84,7 +84,7 @@ function App() {
         }
         : product;
     });
-            if (refreshBasePrices) window.localStorage.setItem('kaex-catalog-price-version', '2');
+            if (refreshBasePrices) window.localStorage.setItem('kaex-catalog-price-version', '3');
     const storedIds = new Set(refreshedCatalog.map(product => product.id));
     return [...refreshedCatalog, ...defaultCatalog.filter(product => !storedIds.has(product.id))];
   });
