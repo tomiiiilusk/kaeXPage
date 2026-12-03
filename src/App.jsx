@@ -6,15 +6,15 @@ import {
 import { AdminPage, AuthModal, CheckoutModal, CustomerPage, ProductPage } from './DemoScreens.jsx';
 
 const products = [
-  { id: 1, name: 'REMERA ESSENTIALS NEGRA c/ NEGRO', category: 'Remeras', price: 24900, old: 29900, tag: 'BEST SELLER', color: 'Negro', image: 'images/remera-essentials.webp' },
-  { id: 2, name: 'PANTALON BAGGY CORTEIZ', category: 'Pantalones', price: 58900, tag: 'NUEVO', color: 'Negro', image: 'images/lompa-corteiz.webp' },
-  { id: 3, name: 'HOODIE ESSENTIALS FEAR OF GOD | JET BLACK', category: 'Buzos', price: 64900, tag: '', color: 'Negro', image: 'images/buzo-essentials.webp' },
-  { id: 4, name: 'REMERA CORTEIZ | PROPERTY - REGULAR FIT', category: 'Remeras', price: 27900, tag: '', color: 'Negro', image: 'images/reme-corteiz.webp' },
+  { id: 1, name: 'REMERA ESSENTIALS NEGRA c/ NEGRO', category: 'Remeras', price: 82000, old: 100000, tag: 'BEST SELLER', color: 'Negro', image: 'images/remera-essentials.webp' },
+  { id: 2, name: 'PANTALON BAGGY CORTEIZ', category: 'Pantalones', price: 100000, tag: 'NUEVO', color: 'Negro', image: 'images/lompa-corteiz.webp' },
+  { id: 3, name: 'HOODIE ESSENTIALS FEAR OF GOD | JET BLACK', category: 'Buzos', price: 100000, tag: '', color: 'Negro', image: 'images/buzo-essentials.webp' },
+  { id: 4, name: 'REMERA CORTEIZ | PROPERTY - REGULAR FIT', category: 'Remeras', price: 82000, tag: '', color: 'Negro', image: 'images/reme-corteiz.webp' },
   { id: 5, name: 'SWEATPANT ESSENTIALS FEAR OF GOD | DARK OATMEAL', category: 'Pantalones', price: 69900, tag: 'LIMITED', color: 'Gris', image: 'images/lompa-eseentials.webp' },
-  { id: 6, name: 'HOODIE HELLSTAR | UNIFORM GLITTER BLACK', category: 'Buzos', price: 72900, tag: '', color: 'Negro', image: 'images/hellstar-buzo.webp' },
-  { id: 7, name: 'ZIP MIXED EMOTION STRASS | NEVER DIE BLACK', category: 'Camperas', price: 84900, tag: 'NUEVO', color: 'Negro', image: 'images/emotion-campera.webp' },
-  { id: 8, name: 'CAMPERA NOCTA NIKE | Tech Fleece Negro', category: 'Camperas', price: 92900, tag: '', color: 'Negro', image: 'images/nocta-campera.webp' },
-  { id: 9, name: 'REMERA MIXED EMOTION', category: 'Remeras', price: 27900, tag: '', color: 'Negro', image: 'images/emotion-remera.jpg' },
+  { id: 6, name: 'HOODIE HELLSTAR | UNIFORM GLITTER BLACK', category: 'Buzos', price: 100000, tag: '', color: 'Negro', image: 'images/hellstar-buzo.webp' },
+  { id: 7, name: 'ZIP MIXED EMOTION STRASS | NEVER DIE BLACK', category: 'Camperas', price: 82000, tag: 'NUEVO', color: 'Negro', image: 'images/emotion-campera.webp' },
+  { id: 8, name: 'CAMPERA NOCTA NIKE | Tech Fleece Negro', category: 'Camperas', price: 82000, tag: '', color: 'Negro', image: 'images/nocta-campera.webp' },
+  { id: 9, name: 'REMERA MIXED EMOTION', category: 'Remeras', price: 82000, tag: '', color: 'Negro', image: 'images/emotion-remera.jpg' },
 ];
 
 const tickerMessages = [
