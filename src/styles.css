@@ -170,6 +170,17 @@
 .demo-payment-note{padding:10px;background:#fff6e5;color:#79510a;font-size:9px;line-height:1.6;margin:11px 0 15px}
 .dark .demo-payment-note{background:#392d18;color:#f8d999}
 
+.location-section{display:grid;grid-template-columns:minmax(230px,.75fr) minmax(0,1.25fr);align-items:center;gap:52px;padding-top:90px;padding-bottom:90px;border-top:1px solid var(--line);scroll-margin-top:96px}
+.location-copy h2{font:800 48px/1.05 'Manrope';letter-spacing:-2px;margin:20px 0 14px}
+.location-details{display:grid;gap:16px;margin:0 0 25px}
+.location-details p{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;margin:0;color:var(--muted);font-size:14px;line-height:1.75}
+.location-details svg{color:var(--blue);margin-top:3px}
+.location-details b{display:block;color:var(--ink);font-size:12px}
+.location-copy .primary-btn{gap:12px}
+.location-map{min-width:0;overflow:hidden;background:#e9edf4;aspect-ratio:16/10;min-height:320px}
+.location-map iframe{display:block;width:100%;height:100%;min-height:320px;border:0}
+@media(max-width:650px){.location-section{grid-template-columns:1fr;gap:28px;padding-top:65px;padding-bottom:65px}.location-copy h2{font-size:42px}.location-map,.location-map iframe{min-height:260px}}
+
 @media(max-width:900px){
   .admin-add-form{grid-template-columns:repeat(2,minmax(0,1fr))}
   .admin-add-form h2{grid-column:1/-1}
